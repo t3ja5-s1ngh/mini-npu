@@ -1,6 +1,7 @@
 module MAC (
     input clk,
     input rst,
+    input en,
     input [7:0] a,
     input [7:0] b,
     output [19:0] acc
@@ -19,6 +20,7 @@ multiplier mul (
 register #(.width(20)) storage (
     .clk(clk),
     .rst(rst),
+    .en(en),
     .d(sum),
     .q(acc)
 );

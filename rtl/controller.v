@@ -4,7 +4,7 @@ module controller(
     input start,
 
     output reg clear_acc,
-    output reg flow,
+    output reg en,
     output reg done
 );
 
@@ -21,13 +21,13 @@ reg [3:0] counter;
 register #(.width(2)) state_reg (
     .clk(clk),
     .rst(rst),
+    .en(1'b1),
     .d(next_state),
     .q(state)
 );
 
 always @(*) begin
     next_state = state;
-
     case (state)
 
         IDLE:
@@ -48,10 +48,13 @@ always @(*) begin
     endcase
 end
 
+initial begin
+    en=1;
+    done=0;
+    clear_acc=0;
+end
+
 always @(*) begin
-    clear_acc = 0;
-    flow = 0;
-    done = 0;
 
     case(state)
 
@@ -59,7 +62,7 @@ always @(*) begin
             clear_acc=1;           
 
         COMPUTE:
-            flow=1;
+            clear_acc=0;
 
         DONE:
             done=1;

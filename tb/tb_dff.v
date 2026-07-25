@@ -3,6 +3,7 @@ module tb_dff;
 reg d;
 reg clk;
 reg rst;
+reg en;
 
 wire q;
 wire q_n;
@@ -11,6 +12,7 @@ dff dut(
     .d(d),
     .clk(clk),
     .rst(rst),
+    .en(en),
     .q(q),
     .q_n(q_n)
 );
@@ -27,6 +29,7 @@ end
 initial begin
     $monitor("t=%0t clk=%b rst=%b d=%b q=%b",
              $time, clk, rst, d, q);
+     en =1;
 
     // Initial values
     d = 0;
@@ -50,10 +53,12 @@ initial begin
     // Deassert reset
     #10;
     rst = 0;
+    en=1;
 
     // Verify normal operation resumes
     #10;
     d = 1;
+    en=0;
 
     #20;
     $finish;

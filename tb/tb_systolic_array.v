@@ -2,6 +2,7 @@ module tb_systolic_array;
 
 reg clk;
 reg rst;
+reg en;
 
 reg [7:0] a0,a1,a2;
 reg [7:0] b0,b1,b2;
@@ -12,6 +13,7 @@ wire [19:0] c00,c01,c02,c10,c11,c12,c20,c21,c22;
 systolic_array dut(
     .clk(clk),
     .rst(rst),
+    .en(en),
 
     .a0(a0),
     .a1(a1),
@@ -38,10 +40,11 @@ always #5 clk = ~clk;
 
 initial begin
     $dumpfile("wave.vcd");
-    $dumpvars(1,tb_systolic_array);
+    $dumpvars(0,tb_systolic_array);
 
     clk = 0;
     rst = 1;
+    en=1;
 
     a0 = 0; a1 = 0; a2 = 0;
     b0 = 0; b1 = 0; b2 = 0;
