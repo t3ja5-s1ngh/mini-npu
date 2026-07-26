@@ -20,10 +20,6 @@ initial begin
     $dumpfile("wave.vcd");
     $dumpvars(0, tb_ripple_adder);
 
-    $monitor(
-        "t=%0t a=%d b=%d cin=%b sum=%d cout=%b",
-        $time, a, b, cin, sum, cout
-    );
 
     a = 0;   b = 0;   cin = 0;
     #10;

@@ -24,9 +24,6 @@ end
 
 initial begin
 
-    $monitor("t=%0t clk=%b rst=%b d=%b q=%b",
-              $time, clk, rst, d, q);
-
     // Initial state
     rst = 0;
     d   = 8'b00000000;

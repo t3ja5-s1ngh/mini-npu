@@ -27,8 +27,6 @@ initial begin
 end
 
 initial begin
-    $monitor("t=%0t clk=%b rst=%b d=%b q=%b",
-             $time, clk, rst, d, q);
      en =1;
 
     // Initial values
