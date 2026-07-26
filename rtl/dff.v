@@ -1,8 +1,8 @@
 module dlatch (
-input d,
-input clk,
-output q,
-output q_n
+	input d,
+	input clk,
+	output q,
+	output q_n
 );
 
 wire d_n, a1, a2;
@@ -17,12 +17,12 @@ endmodule
 
 
 module dff (
-input d,
-input clk,
-input rst,
-input en,
-output q,
-output q_n
+	input d,
+	input clk,
+	input rst,
+	input en,
+	output q,
+	output q_n
 );
 
 wire clk_n;
@@ -43,17 +43,17 @@ and (w2, rst2, en);
 or  (d_in, w1, w2);
 
 dlatch master (
-.d(d_in),
-.clk(clk_n),
-.q(q1),
-.q_n(q2)
+	.d(d_in),
+	.clk(clk_n),
+	.q(q1),
+	.q_n(q2)
 );
 
 dlatch slave (
-.d(q1),
-.clk(clk),
-.q(q),
-.q_n(q_n)
+	.d(q1),
+	.clk(clk),
+	.q(q),
+	.q_n(q_n)
 );
 
 endmodule

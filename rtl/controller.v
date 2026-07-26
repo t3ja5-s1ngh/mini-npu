@@ -32,16 +32,12 @@ always @(*) begin
         START:
             if (start)
                 next_state = COMPUTE;
-
-
         COMPUTE:
             if (counter == TOTAL_CYCLES)
                 next_state = DONE;
-
         DONE:
             if (start)
                 next_state = START;
-
     endcase
 end
 
@@ -69,7 +65,6 @@ always @(*) begin
     endcase
 end
 
-
 always @(posedge clk) begin
     if (rst)
         counter <= 0;
@@ -85,11 +80,6 @@ always @(posedge clk) begin
 
         endcase
     end
-end
-
-always @(posedge clk) begin
-    $display("time=%0t state=%b counter=%0d next=%b done=%b",
-             $time, state, counter, next_state, done);
 end
 
 endmodule
