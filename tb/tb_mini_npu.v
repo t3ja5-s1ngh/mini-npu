@@ -148,9 +148,6 @@ initial begin
     w1 <= 0;
     w2 <= 0;
 
-    //------------------------------
-    // Wait for completion
-    //------------------------------
     wait(done);
 
     @(posedge clk);
